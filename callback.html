@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FinanzFlow Bank-Freigabe</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; padding: 1.5rem; text-align: center; }
+    .card { max-width: 420px; background: #1e293b; padding: 2rem; border-radius: 16px; }
+    button { margin-top: 1rem; padding: 0.75rem 1.25rem; border: none; border-radius: 10px; background: #3b82f6; color: white; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Freigabe abgeschlossen</h2>
+    <p id="status">Rückkehr zu FinanzFlow …</p>
+    <button id="copyBtn" style="display:none;" onclick="copyCode()">Auth-Code kopieren</button>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code");
+    const error = params.get("error");
+    if (error) {
+      document.getElementById("status").textContent = "Fehler von der Bank: " + error;
+    } else if (code) {
+      document.getElementById("status").textContent = "Falls FinanzFlow nicht automatisch startet, kopiere den Code und füge ihn in der App ein:";
+      document.getElementById("copyBtn").style.display = "inline-block";
+    }
+    function copyCode() {
+      navigator.clipboard.writeText(code);
+      document.getElementById("copyBtn").textContent = "Kopiert!";
+    }
+  </script>
+</body>
+</html>
